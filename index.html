@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Letter For Minu Soren 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 10%, #1d0728 0%, #0a0312 60%, #05010a 100%);
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Falling Canvas */
+    #canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 25px 18px 90px 18px;
+    }
+
+    /* Floating Music Bar */
+    .music-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(22, 10, 32, 0.85);
+      border: 1px solid rgba(255, 105, 180, 0.35);
+      backdrop-filter: blur(16px);
+      border-radius: 40px;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      width: max-content;
+      max-width: 90%;
+    }
+
+    .music-info {
+      font-size: 0.82rem;
+      color: #ff9ebb;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-btn {
+      background: linear-gradient(45deg, #ff3366, #ff6b8b);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 45px 10px 25px 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 16px;
+      background: rgba(255, 75, 110, 0.15);
+      border: 1px solid rgba(255, 75, 110, 0.35);
+      border-radius: 30px;
+      font-size: 0.78rem;
+      color: #ff758c;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 3.6rem;
+      background: linear-gradient(45deg, #ff758c, #ffccd7, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #d1bdd3;
+      font-size: 0.98rem;
+      font-weight: 400;
+    }
+
+    .santali-quote {
+      margin-top: 14px;
+      font-size: 1.02rem;
+      color: #f7a8c4;
+      font-style: italic;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 18px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .scroll-hint {
+      margin-top: 25px;
+      font-size: 0.85rem;
+      color: #ff758c;
+      animation: bounce 2s infinite;
+      font-weight: 600;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
+    }
+
+    /* Modern Glass Card */
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      color: #ff758c;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: #e0d0e2;
+      line-height: 1.8;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    /* Reels Box Styling */
+    .reel-box {
+      background: rgba(255, 75, 110, 0.08);
+      border: 1px solid rgba(255, 117, 140, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .reel-tag {
+      font-size: 0.72rem;
+      color: #ff85a1;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .reel-quote {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+
+    .reel-sub {
+      font-size: 0.86rem;
+      color: #c7b0c8;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* Shayari Box */
+    .shayari-card {
+      background: linear-gradient(135deg, rgba(255, 65, 108, 0.15), rgba(255, 75, 43, 0.05));
+      border-left: 4px solid #ff416c;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .shayari-card p {
+      font-size: 1.05rem;
+      color: #fff;
+      font-weight: 600;
+      line-height: 1.85;
+      font-style: italic;
+    }
+
+    /* Special Highlight Box */
+    .big-message {
+      background: linear-gradient(135deg, rgba(255, 117, 140, 0.18), rgba(255, 126, 179, 0.06));
+      border: 2px dashed rgba(255, 117, 140, 0.45);
+      border-radius: 18px;
+      padding: 22px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .big-message h4 {
+      font-size: 1.2rem;
+      color: #ff9ebb;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .big-message p {
+      font-size: 1.02rem;
+      color: #fff;
+      line-height: 1.7;
+    }
+
+    /* Final Interactive Section */
+    .final-section {
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-size: 1.1rem;
+      color: #ff85a1;
+    }
+
+    .signature b {
+      font-size: 1.3rem;
+      color: #fff;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .btn-promise {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+      border: none;
+      padding: 15px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 65, 108, 0.5);
+      transition: 0.3s ease;
+      margin-top: 15px;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-promise:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 30px rgba(255, 65, 108, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Player (Santali Romantic Song / Melodious Flute Theme) -->
+  <audio id="bgMusic" loop>
+    <!-- अगर तेरे पास संथाली mp3 फाइल है तो src="song.mp3" लिख देना -->
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Sticky Bottom Music Bar -->
+  <div class="music-bar">
+    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶</button>
+    <div class="music-info">
+      <b style="color: #fff;">Santali Romantic Tune</b> 🎵
+    </div>
+  </div>
+
+  <!-- Falling Canvas -->
+  <canvas id="canvas"></canvas>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="hero">
+      <div class="badge">A SPECIAL MESSAGE FROM SUMIT</div>
+      <h1>Dear Minu Soren... 🌸</h1>
+      <p>दिल की वो अनकही बातें, जो अब तक लफ़्ज़ों में नहीं आ पाईं...</p>
+      <div class="santali-quote">"Gatey aamge injah mone re... hamesha" 💫</div>
+      <div class="scroll-hint">आराम से नीचे स्क्रॉल करो 👇</div>
+    </header>
+
+    <!-- Story Card 1 -->
+    <div class="card">
+      <div class="card-icon">💌</div>
+      <h3>वो इंस्टाग्राम वाली पहली शुरुआत</h3>
+      <p>
+        मीनू, सच कहूँ तो मैं तुम्हें जानता तो पहले से था, लेकिन उस दिन इंस्टाग्राम पर हिम्मत जुटाकर तुम्हें पहला मैसेज भेजा। फिर तुम्हारा रिप्लाई आया और देखते ही देखते हमारी बातें शुरू हो गईं। मुझे खुद पता नहीं चला कि कब तुम्हारी बातें मेरी दिनचर्या का सबसे प्यारा हिस्सा बन गईं।
+      </p>
+    </div>
+
+    <!-- Story Card 2: Reels -->
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>तुम्हारी भेजी वो खास रील्स...</h3>
+      <p>जब भी तुम्हारा मैसेज या कोई रील आती थी, कसम से चेहरे पर अलग ही चमक आ जाती थी। तुम्हारी वो रील्स आज भी दिमाग में ताज़ा हैं:</p>
+
+      <div class="reel-box">
+        <span class="reel-tag">Reel #1 ✨</span>
+        <div class="reel-quote">"तुम मेरे लिए हमेशा important हो, फिर चाहे बात हो या ना हो..."</div>
+        <div class="reel-sub">मीनू, तुमने ये भेजा था और सच कहूँ तो ये बात मेरे दिल में हमेशा के लिए बैठ गई।</div>
+      </div>
+
+      <div class="reel-box">
+        <span class="reel-tag">Reel #2 😂</span>
+        <div class="reel-quote">"बोलो तो आ जाऊँ तुम्हारे सपने में, तुम्हारी नींद हराम करने..."</div>
+        <div class="reel-sub">और सच बात तो ये है कि उस वक्त मेरी नींद तुम्हारी बातों में ही खो जाती थी!</div>
+      </div>
+
+      <div class="reel-box">
+        <span class="reel-tag">Reel #3 🍔</span>
+        <div class="reel-quote">"मिलो कभी... ये सब खाएँगे साथ में प्लेट भर के!"</div>
+        <div class="reel-sub">वो खाने वाली रील देखकर मैंने सच में सोचा था कि कभी साथ बैठकर खूब सारी बातें और खाना खाएँगे।</div>
+      </div>
+
+      <div class="reel-box">
+        <span class="reel-tag">Reel #4 😜</span>
+        <div class="reel-quote">"ओई सुनो! 500 रुपये उधार दे दो मुझे... अगर वापस नहीं किया तो शादी कर लेना मुझसे!"</div>
+        <div class="reel-sub">ये रील देखकर मैं आज तक मुस्कुराता हूँ, 500 रुपये तो आज भी तैयार रखे हैं! 😂</div>
+      </div>
+    </div>
+
+    <!-- Shayari 1 -->
+    <div class="shayari-card card">
+      <p>
+        "तेरी हर रील, तेरी हर बात खास लगती है,<br>
+        तू दूर रहकर भी दिल के सबसे पास लगती है...<br>
+        खुदा सलामत रखे इस प्यारी सी दोस्ती को,<br>
+        क्योंकि तेरे बिना ये ज़िंदगी अधूरी सी लगती है।"
+      </p>
+    </div>
+
+    <!-- Story Card 3: Bestfriend Fight -->
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>दो बेस्ट फ्रेंड वाला झगड़ा</h3>
+      <p>
+        याद है वो रील जिसमें दो लड़कियाँ एक लड़के के लिए लड़ रही थीं— <i>"ये मेरा बेस्ट फ्रेंड है, दूर रहो इससे!"</i> 😂<br><br>
+        जब मैंने तुमसे कहा था कि मेरी बेस्ट फ्रेंड बनोगी? तुमने कहा— <b>"नहीं, मेरा पहले से एक बेस्ट फ्रेंड है।"</b><br>
+        तब मैंने मज़ाक में बोला था— <b>"अरे यार, दो बेस्ट फ्रेंड बनाने में कौन सा जुर्माना लगता है!"</b> और फिर तुमने वो 'स्वाहा' वाली रील भी भेजी थी कि <i>"दोस्त की सेटिंग जल्दी हो जाए स्वाहा!"</i>... कितनी हँसी-मज़ाक होती थी ना!
+      </p>
+    </div>
+
+    <!-- Story Card 4: Emotional Reel -->
+    <div class="card">
+      <div class="card-icon">🥺</div>
+      <h3>वो एक बात... जो दिल में चुभ गई</h3>
+      <p>
+        जब मैंने तुम्हें पटाने की कोशिश की और अपने दिल की बात कही, तब तुमने वो रील भेजी थी:
+      </p>
+      <div class="reel-box" style="border-color: rgba(255, 75, 110, 0.5);">
+        <div class="reel-quote" style="color: #ff9ebb;">
+          "गलती तुम्हारी नहीं है, ध्यान से देखो मुझे... मैं प्यार के लायक ही नहीं हूँ।"
+        </div>
+      </div>
+      <p style="margin-top: 14px;">
+        मीनू, तुम ऐसा क्यों सोचती हो? तुम सच में बहुत अनमोल और सुलझी हुई लड़की हो। और तुमने खुद ही एक रील में ये भी वादा किया था ना—
+      </p>
+      <div class="reel-box">
+        <div class="reel-quote">
+          "I promise... कोई तेरा साथ दे या ना दे, मैं हमेशा तेरे साथ हूँ!"
+        </div>
+      </div>
+    </div>
+
+    <!-- Shayari 2 (Santali & Hindi Mixed) -->
+    <div class="shayari-card card">
+      <p>
+        "Mone khon dular do sesh baang hoyoa,<br>
+        सच्ची दोस्ती कभी लफ़्ज़ों की मोहताज नहीं होती...<br>
+        मीनू, तू हमेशा मुस्कुराती रहे खुशियों के साथ,<br>
+        सुमित के दिल में तेरी जगह कभी कम नहीं होती।"
+      </p>
+    </div>
+
+    <!-- Story Card 5: The Core Message -->
+    <div class="card">
+      <div class="card-icon">🌸</div>
+      <h3>आजकल की यह खामोशी... और दिल की बात</h3>
+      <p>
+        आजकल तुम बात नहीं करती, ठीक से रिप्लाई नहीं आता... तो अंदर से बहुत खालीपन लगता है। मैं सोचता था कि इंस्टाग्राम पर कितना बड़ा मैसेज भेजूँ, इसलिए मैंने अपनी सारी बातें इस पेज पर समेट दीं।
+      </p>
+
+      <div class="big-message">
+        <h4>सुनो मीनू...</h4>
+        <p>
+          <b>"ज़रूरी नहीं कि तुम मेरी लाइफ पार्टनर या लवर बनो... अगर वो मुमकिन नहीं है, तो भी कोई शिकायत नहीं। लेकिन प्लीज़, बातचीत बंद मत करो। बस हमेशा मेरी वही प्यारी और सच्ची दोस्त बनकर रहो, मेरे लिए इतना ही काफी है।"</b>
+        </p>
+      </div>
+      <p>
+        मुझे तुमसे कोई ज़बरदस्ती नहीं है, बस तुम्हारी वो प्यारी दोस्ती और पहले जैसी बातें हमेशा चाहिए।
+      </p>
+    </div>
+
+    <!-- Final Section with WhatsApp notification -->
+    <div class="final-section card">
+      <div class="card-icon">💫</div>
+      <h3>क्या हमेशा ऐसी ही दोस्ती निभाओगी?</h3>
+      <p>अगर ये सब पढ़कर तुम्हारे चेहरे पर थोड़ी सी भी मुस्कान आई हो, तो इस बटन को दबाना!</p>
+      
+      <!-- 👇 यहाँ नीचे '91XXXXXXXXXX' की जगह अपना 10 डिजिट का मोबाइल नंबर (91 के साथ) डाल देना -->
+      <a href="https://wa.me/919204719597?text=Hey%20Sumit!%20Maine%20tumhari%20banayi%20website%20dekhi...%20Ha%20hum%20hamesha%20best%20friends%20rahenge!%20%F0%9F%8C%B8%E2%9D%A4%EF%B8%8F" 
+         target="_blank" 
+         class="btn-promise" 
+         onclick="celebrate()">
+        Yes, Always Friends! 🤝❤️
+      </a>
+
+      <div class="signature">
+        तुम्हारा हमेशा ख्याल रखने वाला दोस्त,
+        <b>— सुमित हेंब्रम (Sumit Hembram)</b>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scroll Animation for Cards
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    cards.forEach(card => observer.observe(card));
+
+    // Audio Play / Pause Toggle
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        audio.pause();
+        musicBtn.textContent = '▶';
+      } else {
+        audio.play().catch(e => console.log("Audio play blocked:", e));
+        musicBtn.textContent = '⏸';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Interactive Button Blast
+    function celebrate() {
+      for (let i = 0; i < 40; i++) {
+        createExtraHeart();
+      }
+    }
+
+    // Falling Petals & Hearts Animation
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const items = [];
+    const symbols = ['🌸', '🌺', '❤️', '💖', '✨', '🌹'];
+
+    class FallingItem {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * -height;
+        this.size = Math.random() * 18 + 14;
+        this.speedY = Math.random() * 1.5 + 0.8;
+        this.speedX = (Math.random() - 0.5) * 1.2;
+        this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+        this.opacity = Math.random() * 0.7 + 0.3;
+        this.rotation = Math.random() * 360;
+        this.rotSpeed = (Math.random() - 0.5) * 2;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.rotation += this.rotSpeed;
+        if (this.y > height + 20) {
+          this.reset();
+          this.y = -20;
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.globalAlpha = this.opacity;
+        ctx.font = `${this.size}px serif`;
+        ctx.fillText(this.symbol, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      items.push(new FallingItem());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      items.forEach(item => {
+        item.update();
+        item.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function createExtraHeart() {
+      const item = new FallingItem();
+      item.y = window.innerHeight / 2 + (Math.random() - 0.5) * 250;
+      item.x = window.innerWidth / 2 + (Math.random() - 0.5) * 250;
+      item.speedY = -Math.random() * 3.5 - 1.5;
+      item.symbol = '💖';
+      items.push(item);
+      setTimeout(() => {
+        const index = items.indexOf(item);
+        if (index > -1) items.splice(index, 1);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
